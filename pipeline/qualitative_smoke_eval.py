@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -31,8 +32,10 @@ DEFAULT_OUTPUT = r"C:\lora_training\math_professor_sft\eval_results"
 
 SYSTEM = """You are a precise mathematical reasoner.
 Solve the user's problem with concise, structured reasoning.
-Use only relevant numbers. Stop immediately after the final answer.
-For numeric or symbolic answers, use \\boxed{} when appropriate."""
+Use only relevant numbers.
+End with exactly one final line: Answer: \\boxed{...}
+After that final boxed answer, stop immediately.
+Do not write anything after the boxed answer."""
 LLAMA32_DEFAULT_DATE = "26 Jul 2024"
 LLAMA32_KNOWLEDGE_DATE = "December 2023"
 
@@ -128,6 +131,13 @@ def generate(model, tokenizer, prompt: str, max_new_tokens: int) -> str:
     return text.split("<|eot_id|>")[0].strip()
 
 
+def truncate_after_final_boxed(text: str) -> str:
+    match = re.search(r"Answer:\s*\\boxed\{[^}]+\}", text)
+    if match:
+        return text[: match.end()].strip()
+    return text.strip()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-model", default=DEFAULT_BASE)
@@ -135,12 +145,15 @@ def main() -> None:
     parser.add_argument("--merged", action="store_true", help="Treat --base-model as an already merged model path.")
     parser.add_argument("--output-dir", default=DEFAULT_OUTPUT)
     parser.add_argument("--max-new-tokens", type=int, default=192)
+    parser.add_argument("--truncate-after-boxed", action="store_true")
     args = parser.parse_args()
 
     model, tokenizer = load_model(args.base_model, args.adapter, args.merged)
     rows = []
     for item in PROMPTS:
         completion = generate(model, tokenizer, build_prompt(item["prompt"]), args.max_new_tokens)
+        if args.truncate_after_boxed:
+            completion = truncate_after_final_boxed(completion)
         rows.append({**item, "completion": completion})
         print(f"\n## {item['name']}\n{completion}\n", flush=True)
 

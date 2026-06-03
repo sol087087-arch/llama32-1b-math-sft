@@ -1,0 +1,44 @@
+{
+  "legacy_math_22k": {
+    "points": 279,
+    "first_avg_loss": 1.00549,
+    "last_avg_loss": 0.77665,
+    "best_logged_loss": 0.665,
+    "worst_logged_loss": 1.247,
+    "loss_delta_first_to_last": -0.22884000000000004,
+    "final_train_loss": 0.8007,
+    "final_epoch": 1.0,
+    "train_runtime_seconds": 2536.0,
+    "train_samples_per_second": 8.812,
+    "log": "C:\\lora_training\\math_professor_sft\\logs\\train_legacy_math_v1_20260521_022859.out.log",
+    "dataset": "C:\\lora_training\\OLympiad\\final_sft_train_benchmark_core_v2_plus_repair_plus_legacy_math_v1.jsonl"
+  },
+  "short_math_31k": {
+    "points": 393,
+    "first_avg_loss": 1.0229050000000002,
+    "last_avg_loss": 0.792745,
+    "best_logged_loss": 0.6706,
+    "worst_logged_loss": 1.194,
+    "loss_delta_first_to_last": -0.23016000000000014,
+    "final_train_loss": 0.8231,
+    "final_epoch": 1.0,
+    "train_runtime_seconds": 3670.0,
+    "train_samples_per_second": 8.58,
+    "log": "C:\\lora_training\\math_professor_sft\\logs\\train_short_math_v1_20260521_103226.out.log",
+    "dataset": "C:\\lora_training\\OLympiad\\final_sft_train_benchmark_core_v2_plus_repair_plus_legacy_math_plus_short_math_v1.jsonl"
+  },
+  "mixed_clean_39k": {
+    "points": 486,
+    "first_avg_loss": 0.991395,
+    "last_avg_loss": 0.764775,
+    "best_logged_loss": 0.666,
+    "worst_logged_loss": 1.144,
+    "loss_delta_first_to_last": -0.22662000000000004,
+    "final_train_loss": 0.8012,
+    "final_epoch": 1.0,
+    "train_runtime_seconds": 4918.0,
+    "train_samples_per_second": 7.918,
+    "log": "C:\\lora_training\\math_professor_sft\\logs\\train_mixed_clean_v2_20260521_164612.out.log",
+    "dataset": "C:\\lora_training\\OLympiad\\final_sft_train_mixed_clean_v2_42k.jsonl"
+  }
+}

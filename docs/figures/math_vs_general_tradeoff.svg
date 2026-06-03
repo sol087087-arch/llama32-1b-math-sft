@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img">
+  <rect width="100%" height="100%" fill="#fbfaf7"/>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #1f2937; }
+    .title { font-size: 22px; font-weight: 750; }
+    .subtitle { font-size: 13px; fill: #64748b; }
+    .axis { stroke: #94a3b8; stroke-width: 1; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; }
+    .label { font-size: 12px; fill: #475569; }
+    .small { font-size: 11px; fill: #64748b; }
+    .legend { font-size: 12px; fill: #334155; }
+  </style>
+  <text x="36" y="38" class="title">Math gain vs general retention</text>
+  <text x="36" y="60" class="subtitle">Higher and farther right is better. Bubble size reflects dataset size.</text>
+  <line x1="90.0" y1="88" x2="90.0" y2="514" class="grid"/>
+  <text x="90.0" y="542" text-anchor="middle" class="label">+2.0pp</text>
+  <line x1="336.7" y1="88" x2="336.7" y2="514" class="grid"/>
+  <text x="336.7" y="542" text-anchor="middle" class="label">+4.0pp</text>
+  <line x1="583.3" y1="88" x2="583.3" y2="514" class="grid"/>
+  <text x="583.3" y="542" text-anchor="middle" class="label">+6.0pp</text>
+  <line x1="830.0" y1="88" x2="830.0" y2="514" class="grid"/>
+  <text x="830.0" y="542" text-anchor="middle" class="label">+8.0pp</text>
+  <line x1="90" y1="466.7" x2="830" y2="466.7" class="grid"/>
+  <text x="78" y="470.7" text-anchor="end" class="label">-3.0pp</text>
+  <line x1="90" y1="372.0" x2="830" y2="372.0" class="grid"/>
+  <text x="78" y="376.0" text-anchor="end" class="label">-2.0pp</text>
+  <line x1="90" y1="277.3" x2="830" y2="277.3" class="grid"/>
+  <text x="78" y="281.3" text-anchor="end" class="label">-1.0pp</text>
+  <line x1="90" y1="182.7" x2="830" y2="182.7" class="grid"/>
+  <text x="78" y="186.7" text-anchor="end" class="label">0.0pp</text>
+  <line x1="90" y1="88.0" x2="830" y2="88.0" class="grid"/>
+  <text x="78" y="92.0" text-anchor="end" class="label">+1.0pp</text>
+  <line x1="90" y1="514" x2="830" y2="514" class="axis"/>
+  <line x1="90" y1="88" x2="90" y2="514" class="axis"/>
+  <line x1="90" y1="182.7" x2="830" y2="182.7" stroke="#334155" stroke-width="1.4"/>
+  <circle cx="316.9" cy="119.6" r="7.5" fill="#64748b" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"><title>22k legacy math avg +3.8pp, general avg +0.7pp</title></circle>
+  <text x="330.4" y="123.6" class="label">22k legacy</text>
+  <circle cx="445.2" cy="308.9" r="9.8" fill="#2563eb" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"><title>31k v1 final math avg +4.9pp, general avg -1.3pp</title></circle>
+  <text x="460.9" y="312.9" class="label">31k v1 final</text>
+  <circle cx="445.2" cy="356.2" r="11.8" fill="#d97706" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"><title>39k mixed math avg +4.9pp, general avg -1.8pp</title></circle>
+  <text x="462.9" y="360.2" class="label">39k mixed</text>
+  <circle cx="543.9" cy="308.9" r="9.8" fill="#0f766e" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"><title>31k ckpt-3750 math avg +5.7pp, general avg -1.3pp</title></circle>
+  <text x="559.6" y="312.9" class="label">31k ckpt-3750</text>
+  <circle cx="558.7" cy="293.1" r="9.8" fill="#0891b2" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"><title>31k ckpt-3937 math avg +5.8pp, general avg -1.2pp</title></circle>
+  <text x="574.4" y="297.1" class="label">31k ckpt-3937</text>
+  <circle cx="620.3" cy="372.0" r="14.5" fill="#dc2626" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"><title>50k v3 math avg +6.3pp, general avg -2.0pp</title></circle>
+  <text x="640.8" y="376.0" class="label">50k v3</text>
+  <text x="460.0" y="572" text-anchor="middle" class="label">Average math delta: GSM8K, SVAMP, MATH500, holdout</text>
+  <text x="24" y="301.0" transform="rotate(-90 24 301.0)" text-anchor="middle" class="label">Average general delta: MMLU, ARC, HellaSwag</text>
+</svg>

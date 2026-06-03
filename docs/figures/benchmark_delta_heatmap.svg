@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img">
+  <rect width="100%" height="100%" fill="#fbfaf7"/>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #1f2937; }
+    .title { font-size: 22px; font-weight: 750; }
+    .subtitle { font-size: 13px; fill: #64748b; }
+    .axis { stroke: #94a3b8; stroke-width: 1; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; }
+    .label { font-size: 12px; fill: #475569; }
+    .small { font-size: 11px; fill: #64748b; }
+    .legend { font-size: 12px; fill: #334155; }
+  </style>
+  <text x="36" y="38" class="title">Benchmark deltas by run</text>
+  <text x="36" y="60" class="subtitle">Green = improvement, orange/red = regression. Values are percentage-point deltas vs paired base.</text>
+  <text x="306.0" y="74" text-anchor="middle" class="label">GSM8K</text>
+  <text x="398.0" y="74" text-anchor="middle" class="label">SVAMP old</text>
+  <text x="490.0" y="74" text-anchor="middle" class="label">SVAMP boxed</text>
+  <text x="582.0" y="74" text-anchor="middle" class="label">MATH500</text>
+  <text x="674.0" y="74" text-anchor="middle" class="label">Holdout</text>
+  <text x="766.0" y="74" text-anchor="middle" class="label">MMLU</text>
+  <text x="858.0" y="74" text-anchor="middle" class="label">ARC</text>
+  <text x="950.0" y="74" text-anchor="middle" class="label">HellaSwag</text>
+  <text x="242" y="124.0" text-anchor="end" class="label">22k legacy</text>
+  <rect x="260" y="92" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="304.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+2.3pp</text>
+  <rect x="352" y="92" width="88" height="50" rx="7" fill="#0f766e"/>
+  <text x="396.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+11.0pp</text>
+  <rect x="444" y="92" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="488.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+2.0pp</text>
+  <rect x="536" y="92" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="580.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-0.2pp</text>
+  <rect x="628" y="92" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="672.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+4.1pp</text>
+  <rect x="720" y="92" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="764.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+2.5pp</text>
+  <rect x="812" y="92" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="856.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-0.5pp</text>
+  <rect x="904" y="92" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="948.0" y="124.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">0.0pp</text>
+  <text x="242" y="178.0" text-anchor="end" class="label">31k v1 final</text>
+  <rect x="260" y="146" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="304.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+2.7pp</text>
+  <rect x="352" y="146" width="88" height="50" rx="7" fill="#0f766e"/>
+  <text x="396.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+17.7pp</text>
+  <rect x="444" y="146" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="488.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+0.7pp</text>
+  <rect x="536" y="146" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="580.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+1.8pp</text>
+  <rect x="628" y="146" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="672.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+1.5pp</text>
+  <rect x="720" y="146" width="88" height="50" rx="7" fill="#e98f78"/>
+  <text x="764.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-1.0pp</text>
+  <rect x="812" y="146" width="88" height="50" rx="7" fill="#c2410c"/>
+  <text x="856.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-3.0pp</text>
+  <rect x="904" y="146" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="948.0" y="178.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">0.0pp</text>
+  <text x="242" y="232.0" text-anchor="end" class="label">39k mixed</text>
+  <rect x="260" y="200" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="304.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+1.0pp</text>
+  <rect x="352" y="200" width="88" height="50" rx="7" fill="#0f766e"/>
+  <text x="396.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+12.7pp</text>
+  <rect x="444" y="200" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="488.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+5.7pp</text>
+  <rect x="536" y="200" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="580.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+1.6pp</text>
+  <rect x="628" y="200" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="672.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+3.4pp</text>
+  <rect x="720" y="200" width="88" height="50" rx="7" fill="#e98f78"/>
+  <text x="764.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-1.5pp</text>
+  <rect x="812" y="200" width="88" height="50" rx="7" fill="#c2410c"/>
+  <text x="856.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">-3.5pp</text>
+  <rect x="904" y="200" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="948.0" y="232.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-0.5pp</text>
+  <text x="242" y="286.0" text-anchor="end" class="label">31k ckpt-3750</text>
+  <rect x="260" y="254" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="304.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+5.3pp</text>
+  <rect x="352" y="254" width="88" height="50" rx="7" fill="#0f766e"/>
+  <text x="396.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+16.0pp</text>
+  <rect x="444" y="254" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="488.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+2.0pp</text>
+  <rect x="536" y="254" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="580.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+0.6pp</text>
+  <rect x="628" y="254" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="672.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+4.5pp</text>
+  <rect x="720" y="254" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="764.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">0.0pp</text>
+  <rect x="812" y="254" width="88" height="50" rx="7" fill="#c2410c"/>
+  <text x="856.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">-4.0pp</text>
+  <rect x="904" y="254" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="948.0" y="286.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">0.0pp</text>
+  <text x="242" y="340.0" text-anchor="end" class="label">31k ckpt-3937</text>
+  <rect x="260" y="308" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="304.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+6.3pp</text>
+  <rect x="352" y="308" width="88" height="50" rx="7" fill="#0f766e"/>
+  <text x="396.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+17.7pp</text>
+  <rect x="444" y="308" width="88" height="50" rx="7" fill="#e98f78"/>
+  <text x="488.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-2.0pp</text>
+  <rect x="536" y="308" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="580.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+1.4pp</text>
+  <rect x="628" y="308" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="672.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+5.6pp</text>
+  <rect x="720" y="308" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="764.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">0.0pp</text>
+  <rect x="812" y="308" width="88" height="50" rx="7" fill="#c2410c"/>
+  <text x="856.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-3.0pp</text>
+  <rect x="904" y="308" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="948.0" y="340.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-0.5pp</text>
+  <text x="242" y="394.0" text-anchor="end" class="label">50k v3</text>
+  <rect x="260" y="362" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="304.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+2.3pp</text>
+  <rect x="352" y="362" width="88" height="50" rx="7" fill="#0f766e"/>
+  <text x="396.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+13.7pp</text>
+  <rect x="444" y="362" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="488.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+8.7pp</text>
+  <rect x="536" y="362" width="88" height="50" rx="7" fill="#5aa469"/>
+  <text x="580.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">+4.2pp</text>
+  <rect x="628" y="362" width="88" height="50" rx="7" fill="#d9a441"/>
+  <text x="672.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">+2.6pp</text>
+  <rect x="720" y="362" width="88" height="50" rx="7" fill="#e5e7eb"/>
+  <text x="764.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">0.0pp</text>
+  <rect x="812" y="362" width="88" height="50" rx="7" fill="#c2410c"/>
+  <text x="856.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#ffffff">-4.0pp</text>
+  <rect x="904" y="362" width="88" height="50" rx="7" fill="#e98f78"/>
+  <text x="948.0" y="394.0" text-anchor="middle" font-size="12" font-weight="650" fill="#1f2937">-2.0pp</text>
+  <text x="36" y="525" class="small">Note: checkpoint rows reuse the short_math_v1 dataset family but compare different saved adapters.</text>
+</svg>

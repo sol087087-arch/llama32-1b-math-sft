@@ -1,0 +1,54 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*secret*
+*token*
+
+# Local generated datasets and API artifacts
+data/generated/*
+data/intermediate/*
+!data/generated/.gitkeep
+!data/intermediate/.gitkeep
+*.jsonl.tmp
+*.groups.checkpoint
+*.progress.json
+batch_id*.txt
+
+# Eval artifacts
+eval_results.7z
+eval_results/*.json
+eval_results/*.jsonl
+eval_results/raw64/
+eval_results/**/*.7z
+!eval_results/*.md
+
+# Training outputs
+runs/
+logs/
+unsloth_compiled_cache/
+checkpoint-*/
+*.safetensors
+optimizer.pt
+scheduler.pt
+rng_state.pth
+training_args.bin
+
+# Python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Accidental shell-copy artifacts from local Windows work
+pipeline*
+pipeline*cp*C*
+pipeline*phase*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+datasets
+numpy
+requests
+torch
+transformers
+trl
+unsloth

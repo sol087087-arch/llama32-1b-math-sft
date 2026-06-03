@@ -11,6 +11,11 @@ The best result did not come from the largest dataset. It came from a curated
 mid-size dataset, careful answer formatting, raw-output preservation, and a
 lot of uncomfortable eval debugging.
 
+The selected champion checkpoint improved the raw base on several math evals:
+GSM8K `0.053 -> 0.117`, SVAMP old `0.177 -> 0.353`, MATH500 old
+`0.038 -> 0.052`, and an internal held-out math set `0.011 -> 0.067`, while
+MMLU stayed flat at `0.315`.
+
 ## What This Repository Is
 
 This is not a model release and not a dataset dump. It is the training and

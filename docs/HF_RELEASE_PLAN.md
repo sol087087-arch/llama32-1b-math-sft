@@ -24,6 +24,16 @@ Reason:
 - tolerable general-regression profile;
 - selected from paired base-vs-adapter evals with raw outputs preserved.
 
+Headline gains vs the paired raw base:
+
+| Benchmark | Base | SFT | Delta |
+|---|---:|---:|---:|
+| GSM8K test | 0.053 | 0.117 | +0.063 |
+| SVAMP old | 0.177 | 0.353 | +0.177 |
+| MATH500 old | 0.038 | 0.052 | +0.014 |
+| Internal holdout | 0.011 | 0.067 | +0.056 |
+| MMLU norm | 0.315 | 0.315 | +0.000 |
+
 ## Adapter vs Merged Release
 
 The local checkpoint is a PEFT/LoRA adapter trained with an SFT objective. That
@@ -74,27 +84,29 @@ pressure.
 
 ## Release Story
 
-The model should not be marketed as SOTA or as "solving math." The honest story
-is:
+The model should be marketed as a useful math-SFT base, not as a leaderboard
+claim. The honest story is:
 
-> This is a compact math-reasoning SFT adapter selected under strict local
-> evaluation. The experiment shows that, for a 1B model under ordinary SFT
-> settings, dataset composition dominated the outcome. A curated mid-size
-> dataset produced the best overall balance, while larger math-heavy mixtures
-> shifted the model toward hard/boxed benchmarks and increased forgetting
-> pressure.
+> This is a compact math-SFT base built from a weak 1B Llama base. Under strict
+> paired evaluation it improved GSM8K, SVAMP, MATH500, and a held-out internal
+> math set while preserving MMLU and showing only modest general-regression
+> pressure. The experiment also shows that dataset composition dominated the
+> outcome: a curated mid-size dataset produced the best overall balance, while
+> larger math-heavy mixtures shifted the model toward hard/boxed benchmarks.
 
 ## Evaluation Disclaimer
 
-Include this idea prominently:
+Include this idea prominently, after the results:
 
-> A benchmark score is not a pure measurement of weights. It is a measurement
-> of weights inside an evaluation system. Prompt templates, decoding settings,
-> stop conditions, answer extraction, normalization, benchmark exposure, and
-> harness-specific post-processing can all move the number.
+> We evaluated plain base-vs-SFT weights in the same local harness, without
+> tools, retries, self-consistency, hidden post-processing, or a special runtime
+> wrapper. A benchmark score is still a measurement of weights inside an
+> evaluation system: prompt templates, decoding settings, stop conditions,
+> answer extraction, normalization, benchmark exposure, and harness-specific
+> scoring can all move the number.
 
-Our scores should be presented as strict local audits, not directly comparable
-leaderboard claims.
+Our scores should be presented as strict local audits against the raw base, not
+as directly comparable leaderboard claims.
 
 ## Suggested HF Repo Contents
 

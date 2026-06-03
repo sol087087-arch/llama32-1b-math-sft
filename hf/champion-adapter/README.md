@@ -7,7 +7,7 @@ tags:
   - math-reasoning
   - llama-3.2
   - small-language-models
-  - synthetic-data
+  - curated-data
 license: other
 ---
 
@@ -110,10 +110,13 @@ checkpoint against its raw base, not as directly comparable leaderboard claims.
 
 ## Dataset Summary
 
-The training data was synthetic and curated. Khan-style math was treated as a
-curriculum source, not as raw memorization material. Local MATH/olympiad-style
-examples were used as harder seeds. Teacher models rewrote, solved, and repaired
-examples through generation and verification passes.
+The training data was not "just synthetic math." The core math distribution was
+human-derived and curated: the dominant share of the working mix came from
+Khan-style mathematics with existing human solutions, reformatted into the chat
+SFT format instead of copied as a raw corpus. Local MATH/olympiad-style examples
+were used as harder seeds. Teacher/OpenRouter passes were used mainly for
+rewriting, answer-format normalization, targeted repair, and small amounts of
+diversifying non-core chatter, not as the main source of mathematical substance.
 
 The current GitHub project documents a 21,361-example recommended training mix,
 but the selected champion comes from the `short_math_v1` checkpoint family.

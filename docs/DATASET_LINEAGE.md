@@ -22,7 +22,7 @@ Current merged training size: **21,361 examples**.
 
 | Component | Count | Notes |
 |---|---:|---|
-| `final_sft_train_math_strict_v2` | 11,688 | Main verified baseline from Khan synthetic + curated math sources |
+| `final_sft_train_math_strict_v2` | 11,688 | Main verified baseline from Khan-style human-solution math + curated sources |
 | `openrouter_regen_7393_v2_post_audit_clean` | 6,641 | Rewritten MATH/local examples after post-audit |
 | `openrouter_new_math_core_recovered_547` | 547 | Salvaged/recovered valid examples from the first OpenRouter pass |
 | `openrouter_targeted_v1_full_2549.agentic_clean` | 2,433 | Targeted underrepresented topics, verifier-clean |

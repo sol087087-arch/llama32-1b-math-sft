@@ -65,16 +65,19 @@ The core rule became simple:
 
 ## Data Sources and Lineage
 
-The training data is synthetic and curated. Khan-style math is treated as a
-curriculum source, not as raw memorization material. Local MATH/olympiad-style
-examples are used as harder seeds. Teacher models rewrite, solve, and repair
-examples through Anthropic/OpenRouter-backed generation passes.
+The training data is not "just synthetic math." The core math distribution is
+human-derived and curated: the dominant share of the working mix came from
+Khan-style mathematics with existing human solutions, reformatted into the chat
+SFT format instead of copied as a raw corpus. Local MATH/olympiad-style examples
+are used as harder seeds. Teacher/OpenRouter passes were used mainly for
+rewriting, answer-format normalization, targeted repair, and small amounts of
+diversifying non-core chatter, not as the main source of mathematical substance.
 
 Current recommended training mix:
 
 | Component | Count | Role |
 |---|---:|---|
-| strict v2 base | 11,688 | Verified baseline from Khan-style synthetic and curated math |
+| strict v2 base | 11,688 | Verified baseline from Khan-style human-solution math and curated sources |
 | OpenRouter regen clean | 6,641 | Rewritten local/MATH examples after audit |
 | recovered first-pass examples | 547 | Salvaged valid examples from an earlier OpenRouter pass |
 | targeted agentic clean | 2,433 | Underrepresented topics, verifier-clean |

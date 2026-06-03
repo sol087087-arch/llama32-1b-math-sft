@@ -96,15 +96,59 @@ Prealgebra was not filled from the 50k candidate pool because there were not
 enough preferred-source non-duplicate rows. Do not fill that quota with dirty
 legacy rows just to match MATH500 proportions.
 
+## V4 Terminal-Balanced Candidate
+
+The v4 candidate follows the current policy: keep the sweet-spot dataset,
+salvage rather than drop review rows when possible, and increase the dataset
+slightly with MATH500-style non-duplicate additions.
+
+Generated local artifact:
+
+```text
+data/generated/v4_terminal_balanced_train.jsonl
+```
+
+Build command:
+
+```bash
+python pipeline/build_v4_terminal_balanced_dataset.py --overwrite
+```
+
+Current v4 stats:
+
+- rows: `34,835`
+- current sweet-spot rows preserved: `31,491`
+- MATH500-style additions: `3,344`
+- final line starts with `Answer:` and contains `\boxed{...}`: `34,435` (`98.85%`)
+- final line contains `\boxed{...}`: `34,445` (`98.88%`)
+- terminal `Answer:`/`Conclusion:` marker: `34,579` (`99.27%`)
+- trailing text after the last `Answer:` marker: `0`
+- multiple `Answer:` markers: `0`
+- preserved unsalvaged rows: `256`
+
+Topic mix:
+
+| Topic | Count |
+|---|---:|
+| `grade_school_math` | 10,936 |
+| `algebra` | 9,683 |
+| `precalculus` | 3,940 |
+| `geometry` | 3,746 |
+| `number_theory` | 3,400 |
+| `counting_statistics` | 1,512 |
+| `competition_math` | 998 |
+| `prealgebra` | 422 |
+| `linear_algebra` | 154 |
+| `calculus` | 44 |
+
 ## Recommendation
 
-Build the next training candidate as:
+Train the next candidate from `v4_terminal_balanced_train.jsonl` as a short
+continuation from the champion checkpoint:
 
-1. deterministic terminal-normalized v1 rows;
-2. reviewed/fixed subset of the `2,361` review rows, only if quality is clear;
-3. the `3,344` MATH500-style terminal additions;
-4. optional small Khan answer-only slice for stop discipline, if smoke still fails.
+```text
+C:\lora_training\math_professor_sft\runs\llama32_1b_math_sft_20260521_103239\checkpoint-3937
+```
 
 Avoid jumping to 100k+ rows. The previous 50k experiment improved hard/boxed
 behavior but weakened word-problem and general robustness.
-

@@ -57,6 +57,34 @@ def strip_outer_math(value: str) -> str:
     return value
 
 
+def find_boxed_commands(text: str) -> list[str]:
+    commands: list[str] = []
+    start = 0
+    marker = r"\boxed{"
+    while True:
+        idx = text.find(marker, start)
+        if idx < 0:
+            break
+        pos = idx + len(marker)
+        depth = 1
+        while pos < len(text) and depth:
+            if text[pos] == "{":
+                depth += 1
+            elif text[pos] == "}":
+                depth -= 1
+            pos += 1
+        if depth == 0:
+            commands.append(text[idx:pos])
+            start = pos
+        else:
+            start = idx + len(marker)
+    return commands
+
+
+def compact_latex_line(value: str) -> str:
+    return re.sub(r"\s+", " ", value).strip()
+
+
 def boxed(value: str) -> str:
     value = strip_outer_math(value)
     if TEXTUAL_TOKEN_RE.match(value) and not any(ch in value for ch in "\\{}_^=$"):
@@ -73,8 +101,9 @@ def normalize_short_answer(text: str) -> tuple[str | None, str]:
     clean = text.strip()
     if "\n" in clean:
         return None, "not_single_line"
-    if BOXED_RE.search(clean):
-        final_box = list(BOXED_RE.finditer(clean))[-1].group(0)
+    boxes = find_boxed_commands(clean)
+    if boxes:
+        final_box = compact_latex_line(boxes[-1])
         if len(clean) <= 240:
             return f"Answer: {final_box}", "short_boxed"
         return clean.rstrip() + "\n\n" + f"Answer: {final_box}", "long_single_line_boxed_terminal_added"
@@ -94,8 +123,9 @@ def normalize_solution(text: str) -> tuple[str | None, str]:
     if answer_matches:
         match = answer_matches[-1]
         value = match.group("value").strip()
-        if BOXED_RE.search(value):
-            normalized_line = f"Answer: {BOXED_RE.search(value).group(0)}"
+        value_boxes = find_boxed_commands(value)
+        if value_boxes:
+            normalized_line = f"Answer: {compact_latex_line(value_boxes[-1])}"
         elif len(value) <= 220:
             normalized_line = boxed(value)
         else:
@@ -111,9 +141,9 @@ def normalize_solution(text: str) -> tuple[str | None, str]:
         return None, "conclusion_too_long"
 
     last_line = final_nonempty_line(clean)
-    boxed_match = BOXED_RE.search(last_line)
-    if boxed_match:
-        return clean[: clean.rfind(last_line)].rstrip() + "\n\n" + f"Answer: {boxed_match.group(0)}", "boxed_final_line_normalized"
+    line_boxes = find_boxed_commands(last_line)
+    if line_boxes:
+        return clean[: clean.rfind(last_line)].rstrip() + "\n\n" + f"Answer: {compact_latex_line(line_boxes[-1])}", "boxed_final_line_normalized"
 
     if len(clean.splitlines()) <= 2 and (SHORT_LATEX_RE.match(last_line) or TEXTUAL_TOKEN_RE.match(last_line)):
         return boxed(last_line), "short_multiline_answer_boxed"

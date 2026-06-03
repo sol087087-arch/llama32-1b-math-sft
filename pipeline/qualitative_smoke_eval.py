@@ -33,6 +33,8 @@ SYSTEM = """You are a precise mathematical reasoner.
 Solve the user's problem with concise, structured reasoning.
 Use only relevant numbers. Stop immediately after the final answer.
 For numeric or symbolic answers, use \\boxed{} when appropriate."""
+LLAMA32_DEFAULT_DATE = "26 Jul 2024"
+LLAMA32_KNOWLEDGE_DATE = "December 2023"
 
 PROMPTS = [
     {
@@ -75,9 +77,14 @@ PROMPTS = [
 
 
 def build_prompt(user: str) -> str:
+    system = (
+        f"Cutting Knowledge Date: {LLAMA32_KNOWLEDGE_DATE}\n"
+        f"Today Date: {LLAMA32_DEFAULT_DATE}\n\n"
+        f"{SYSTEM}"
+    )
     return (
         "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n"
-        + SYSTEM
+        + system
         + "<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n"
         + user
         + "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
@@ -85,7 +92,7 @@ def build_prompt(user: str) -> str:
 
 
 def load_model(base_model: str, adapter: str | None, merged: bool):
-    tokenizer = AutoTokenizer.from_pretrained(base_model if merged else adapter, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(base_model, local_files_only=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token or "<|finetune_right_pad_id|>"
     tokenizer.eos_token = "<|eot_id|>"

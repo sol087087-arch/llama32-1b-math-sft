@@ -23,6 +23,7 @@ eval_results/*.jsonl
 eval_results/raw64/
 eval_results/**/*.7z
 !eval_results/*.md
+eval_results/QUALITATIVE_SMOKE_*.md
 
 # Training outputs
 runs/

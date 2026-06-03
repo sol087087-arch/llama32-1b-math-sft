@@ -109,6 +109,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--grad-accum", type=int, default=8)
     parser.add_argument("--save-steps", type=int, default=50)
+    parser.add_argument("--save-total-limit", type=int, default=None)
+    parser.add_argument("--max-steps", type=int, default=-1)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -171,13 +173,14 @@ def main() -> None:
     training_args = TrainingArguments(
         output_dir=str(output_dir),
         num_train_epochs=args.epochs,
+        max_steps=args.max_steps,
         per_device_train_batch_size=args.batch_size,
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.lr,
         warmup_ratio=0.05,
         logging_steps=5,
         save_steps=args.save_steps,
-        save_total_limit=2,
+        save_total_limit=args.save_total_limit,
         optim="adamw_torch",
         weight_decay=0.0,
         lr_scheduler_type="cosine",

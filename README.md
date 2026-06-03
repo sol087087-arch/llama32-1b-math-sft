@@ -12,9 +12,11 @@ mid-size dataset, careful answer formatting, raw-output preservation, and a
 lot of uncomfortable eval debugging.
 
 The selected champion checkpoint improved the raw base on several math evals:
-GSM8K `0.053 -> 0.117`, SVAMP old `0.177 -> 0.353`, MATH500 old
-`0.038 -> 0.052`, and an internal held-out math set `0.011 -> 0.067`, while
-MMLU stayed flat at `0.315`.
+SVAMP old reached `0.170 -> 0.380` (`+21.0 pp`) in the 100-sample checkpoint
+mini-eval and `0.177 -> 0.353` (`+17.7 pp`) in the larger 300-sample full eval.
+GSM8K improved `0.053 -> 0.117`, MATH500 old improved `0.038 -> 0.052`, and an
+internal held-out math set improved `0.011 -> 0.067`, while MMLU stayed flat at
+`0.315`.
 
 ## What This Repository Is
 

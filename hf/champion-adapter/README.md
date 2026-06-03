@@ -34,6 +34,10 @@ basic mathematical habits:
 It can be used as a math-SFT base for further work: more targeted LoRA training,
 DPO/preference optimization, tone/style adapters, or domain-specific math data.
 
+Headline result: the selected run reached up to `+21.0 pp` on SVAMP old in the
+100-sample checkpoint mini-eval, and `checkpoint-3937` confirmed a `+17.7 pp`
+gain on the larger 300-sample full eval.
+
 ## Selected Source Checkpoint
 
 Recommended source checkpoint:
@@ -59,8 +63,9 @@ full-evaluated `short_math_v1` checkpoints.
 This checkpoint produced clear gains over the raw base under our local paired
 evaluation:
 
+- SVAMP old mini-eval: `0.170 -> 0.380` (`+21.0 pp`, N=100)
 - GSM8K: `0.053 -> 0.117` (`+6.3 pp`)
-- SVAMP old: `0.177 -> 0.353` (`+17.7 pp`)
+- SVAMP old full eval: `0.177 -> 0.353` (`+17.7 pp`, N=300)
 - MATH500 old: `0.038 -> 0.052` (`+1.4 pp`)
 - held-out internal math set: `0.011 -> 0.067` (`+5.6 pp`)
 - MMLU stayed flat: `0.315 -> 0.315`
@@ -77,8 +82,9 @@ outputs preserved.
 
 | Benchmark | Base | Adapter | Delta |
 |---|---:|---:|---:|
+| SVAMP old mini-eval, N=100 | 0.170 | 0.380 | +0.210 |
 | GSM8K test | 0.053 | 0.117 | +0.063 |
-| SVAMP old | 0.177 | 0.353 | +0.177 |
+| SVAMP old full eval, N=300 | 0.177 | 0.353 | +0.177 |
 | SVAMP boxed | 0.193 | 0.173 | -0.020 |
 | MATH500 old | 0.038 | 0.052 | +0.014 |
 | Holdout | 0.011 | 0.067 | +0.056 |

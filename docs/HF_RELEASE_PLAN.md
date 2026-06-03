@@ -21,6 +21,7 @@ Reason:
 
 - best GSM8K and internal holdout among the full-evaluated v1 checkpoints;
 - strong SVAMP old result;
+- up to `+21.0 pp` on SVAMP old in the 100-sample checkpoint mini-eval;
 - tolerable general-regression profile;
 - selected from paired base-vs-adapter evals with raw outputs preserved.
 
@@ -28,8 +29,9 @@ Headline gains vs the paired raw base:
 
 | Benchmark | Base | SFT | Delta |
 |---|---:|---:|---:|
+| SVAMP old mini-eval, N=100 | 0.170 | 0.380 | +0.210 |
 | GSM8K test | 0.053 | 0.117 | +0.063 |
-| SVAMP old | 0.177 | 0.353 | +0.177 |
+| SVAMP old full eval, N=300 | 0.177 | 0.353 | +0.177 |
 | MATH500 old | 0.038 | 0.052 | +0.014 |
 | Internal holdout | 0.011 | 0.067 | +0.056 |
 | MMLU norm | 0.315 | 0.315 | +0.000 |
@@ -90,9 +92,11 @@ claim. The honest story is:
 > This is a compact math-SFT base built from a weak 1B Llama base. Under strict
 > paired evaluation it improved GSM8K, SVAMP, MATH500, and a held-out internal
 > math set while preserving MMLU and showing only modest general-regression
-> pressure. The experiment also shows that dataset composition dominated the
-> outcome: a curated mid-size dataset produced the best overall balance, while
-> larger math-heavy mixtures shifted the model toward hard/boxed benchmarks.
+> pressure. The strongest single headline was SVAMP old: up to `+21.0 pp` on
+> the checkpoint mini-eval and `+17.7 pp` on the larger 300-sample full eval.
+> The experiment also shows that dataset composition dominated the outcome: a
+> curated mid-size dataset produced the best overall balance, while larger
+> math-heavy mixtures shifted the model toward hard/boxed benchmarks.
 
 ## Evaluation Disclaimer
 

@@ -170,6 +170,12 @@ def main() -> None:
     parser.add_argument("--v4-dataset", default=DEFAULT_V4)
     parser.add_argument("--champion", default=DEFAULT_CHAMPION)
     parser.add_argument("--v4-probe", default=DEFAULT_V4_PROBE)
+    parser.add_argument(
+        "--adapter",
+        action="append",
+        default=None,
+        help="Extra adapter probe in name=path format. May be passed multiple times.",
+    )
     parser.add_argument("--top-k", type=int, default=12)
     args = parser.parse_args()
 
@@ -177,11 +183,16 @@ def main() -> None:
         dataset_tail_stats("v1", Path(args.v1_dataset)),
         dataset_tail_stats("v4", Path(args.v4_dataset)),
     ]
-    stop_rows = stop_token_probe(
-        args.base_model,
-        [("base", None), ("champion-3937", args.champion), ("v4-probe-75", args.v4_probe)],
-        args.top_k,
-    )
+    adapters: list[tuple[str, str | None]] = [("base", None)]
+    if args.adapter:
+        for item in args.adapter:
+            if "=" not in item:
+                raise ValueError(f"--adapter must use name=path format: {item}")
+            name, path = item.split("=", 1)
+            adapters.append((name, path))
+    else:
+        adapters.extend([("champion-3937", args.champion), ("v4-probe-75", args.v4_probe)])
+    stop_rows = stop_token_probe(args.base_model, adapters, args.top_k)
     print(json.dumps({"dataset_tail_stats": dataset_stats, "stop_token_probe": stop_rows}, indent=2))
 
 

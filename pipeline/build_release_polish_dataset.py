@@ -3,7 +3,9 @@
 
 The goal is not to change the model's math coverage. It is to reinforce
 release-critical behavior: use relevant numbers, put a clean boxed answer on
-the final line, and stop after the answer.
+the final line, and stop after the answer. The trainer marks the assistant
+turn's closing <|eot_id|> as trainable, so short examples are deliberately
+repeated to make the stop token the next-token winner after boxed answers.
 """
 
 from __future__ import annotations
@@ -127,6 +129,22 @@ def deterministic_stop_cases() -> list[dict]:
     return [record(SYSTEM_MATH, user, answer, f"release_polish_{tag}", i + 1) for i, (user, answer, tag) in enumerate(cases)]
 
 
+def stop_token_drill_cases() -> list[dict]:
+    cases: list[tuple[str, str, str]] = [
+        ("Compute 8 + 7. Return only the boxed answer.", boxed(15), "answer_only_add"),
+        ("Compute 21 - 6. Return only the boxed answer.", boxed(15), "answer_only_sub"),
+        ("Compute 4 * 6. Return only the boxed answer.", boxed(24), "answer_only_mul"),
+        ("Compute 45 / 9. Return only the boxed answer.", boxed(5), "answer_only_div"),
+        ("What is 3x if x = 7? Return only the boxed answer.", boxed(21), "answer_only_var"),
+        ("If a rectangle has sides 5 and 9, what is its area? Return only the boxed answer.", boxed(45), "answer_only_area"),
+        ("A child has 10 marbles and gets 3 more. Return only the boxed answer.", boxed(13), "answer_only_word"),
+        ("Solve 2x = 18. Return only the boxed answer.", boxed(9), "answer_only_eq"),
+        ("What is the final answer format?", r"Answer: \boxed{\text{final value}}", "format_only"),
+        ("When the final boxed answer is written, what should you do next?", r"Answer: \boxed{\text{stop}}", "stop_instruction"),
+    ]
+    return [record(SYSTEM_MATH, user, answer, f"release_polish_stop_drill_{tag}", i + 1) for i, (user, answer, tag) in enumerate(cases)]
+
+
 def deterministic_general_cases() -> list[dict]:
     cases = [
         (
@@ -151,6 +169,11 @@ def main() -> None:
     parser.add_argument("--openrouter-repair", default=str(DEFAULT_OPENROUTER_REPAIR))
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--target", type=int, default=1400)
+    parser.add_argument("--stop-repeats", type=int, default=90)
+    parser.add_argument("--drill-repeats", type=int, default=70)
+    parser.add_argument("--general-repeats", type=int, default=45)
+    parser.add_argument("--repair-quota", type=int, default=260)
+    parser.add_argument("--openrouter-quota", type=int, default=60)
     parser.add_argument("--seed", type=int, default=20260602)
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
@@ -160,8 +183,9 @@ def main() -> None:
         raise SystemExit(f"Output exists: {output}. Use --overwrite or choose a new path.")
 
     rng = random.Random(args.seed)
-    rows = deterministic_stop_cases() * 60
-    rows.extend(deterministic_general_cases() * 35)
+    rows = deterministic_stop_cases() * args.stop_repeats
+    rows.extend(stop_token_drill_cases() * args.drill_repeats)
+    rows.extend(deterministic_general_cases() * args.general_repeats)
 
     repair_rows = [
         normalize_math_row(row, "release_polish_svamp_repair", i + 1)
@@ -169,7 +193,7 @@ def main() -> None:
     ]
     repair_rows = [row for row in repair_rows if row]
     rng.shuffle(repair_rows)
-    rows.extend(repair_rows[: max(0, args.target - len(rows))])
+    rows.extend(repair_rows[: max(0, min(args.repair_quota, args.target - len(rows)))])
 
     openrouter_rows = [
         normalize_math_row(row, "release_polish_openrouter_repair", i + 1)
@@ -177,7 +201,7 @@ def main() -> None:
     ]
     openrouter_rows = [row for row in openrouter_rows if row]
     rng.shuffle(openrouter_rows)
-    rows.extend(openrouter_rows[: min(180, len(openrouter_rows))])
+    rows.extend(openrouter_rows[: min(args.openrouter_quota, len(openrouter_rows))])
 
     weighted_prefixes = (
         "release_polish_basic_stop",
@@ -185,6 +209,7 @@ def main() -> None:
         "release_polish_per_unit_total",
         "release_polish_boxed_instruction",
         "release_polish_brief_stop",
+        "release_polish_stop_drill",
         "release_polish_general",
     )
     deduped: list[dict] = []

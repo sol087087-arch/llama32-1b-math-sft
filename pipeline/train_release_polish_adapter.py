@@ -34,6 +34,32 @@ LLAMA32_DEFAULT_DATE = "26 Jul 2024"
 LLAMA32_KNOWLEDGE_DATE = "December 2023"
 
 
+class StopWeightedTrainer(Trainer):
+    def __init__(self, *args, eot_token_id: int | None = None, eot_loss_weight: float = 1.0, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.eot_token_id = eot_token_id
+        self.eot_loss_weight = eot_loss_weight
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        labels = inputs.get("labels")
+        outputs = model(**inputs)
+        logits = outputs.get("logits")
+        if labels is None or self.eot_token_id is None or self.eot_loss_weight <= 1.0:
+            loss = outputs.get("loss")
+            return (loss, outputs) if return_outputs else loss
+
+        shift_logits = logits[..., :-1, :].contiguous().float()
+        shift_labels = labels[..., 1:].contiguous()
+        loss_fct = torch.nn.CrossEntropyLoss(reduction="none", ignore_index=-100)
+        token_loss = loss_fct(shift_logits.view(-1, shift_logits.size(-1)), shift_labels.view(-1))
+        token_loss = token_loss.view_as(shift_labels)
+        mask = shift_labels.ne(-100)
+        weights = torch.ones_like(token_loss)
+        weights = torch.where(shift_labels.eq(self.eot_token_id), weights * self.eot_loss_weight, weights)
+        loss = (token_loss * weights * mask).sum() / (weights * mask).sum().clamp_min(1.0)
+        return (loss, outputs) if return_outputs else loss
+
+
 def load_jsonl(path: Path, limit: int | None) -> list[dict]:
     rows = []
     with path.open(encoding="utf-8", errors="replace") as handle:
@@ -111,6 +137,7 @@ def main() -> None:
     parser.add_argument("--save-steps", type=int, default=50)
     parser.add_argument("--save-total-limit", type=int, default=None)
     parser.add_argument("--max-steps", type=int, default=-1)
+    parser.add_argument("--eot-loss-weight", type=float, default=1.0)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -193,7 +220,7 @@ def main() -> None:
         dataloader_num_workers=0,
     )
 
-    trainer = Trainer(
+    trainer = StopWeightedTrainer(
         model=model,
         args=training_args,
         train_dataset=Dataset.from_list(tokenized),
@@ -203,6 +230,8 @@ def main() -> None:
             padding=True,
             return_tensors="pt",
         ),
+        eot_token_id=tokenizer.convert_tokens_to_ids("<|eot_id|>"),
+        eot_loss_weight=args.eot_loss_weight,
     )
     trainer.train()
 

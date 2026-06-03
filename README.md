@@ -14,15 +14,17 @@ lot of uncomfortable eval debugging.
 ## What This Repository Is
 
 This is not a model release and not a dataset dump. It is the training and
-evaluation pipeline used to build and audit compact math LoRA/SFT adapters for
-Llama 3.2 1B.
+evaluation pipeline used to build and audit compact math SFT adapters for
+Llama 3.2 1B. The training objective is supervised fine-tuning; the saved local
+artifact is a PEFT/LoRA adapter unless it is explicitly merged into the base
+model for release.
 
 The project contains:
 
 - dataset preparation scripts;
 - synthetic data generation and repair pipelines;
 - local verification filters;
-- LoRA training scripts;
+- SFT training scripts;
 - benchmark eval scripts;
 - reports documenting what improved, what regressed, and what went wrong.
 
@@ -234,5 +236,7 @@ All public claims should point back to raw eval outputs or summary files listed
 in [EVIDENCE_INDEX.md](docs/EVIDENCE_INDEX.md).
 
 The intended Hugging Face release is documented in
-[HF_RELEASE_PLAN.md](docs/HF_RELEASE_PLAN.md), with a draft champion adapter
-model card in [hf/champion-adapter/README.md](hf/champion-adapter/README.md).
+[HF_RELEASE_PLAN.md](docs/HF_RELEASE_PLAN.md), with a draft champion model card
+in [hf/champion-adapter/README.md](hf/champion-adapter/README.md). Before upload,
+the selected SFT adapter should be smoke-tested qualitatively and may be merged
+into the base model if licensing/storage constraints allow it.

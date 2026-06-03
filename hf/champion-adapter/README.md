@@ -1,9 +1,9 @@
 ---
 base_model: meta-llama/Llama-3.2-1B
-library_name: peft
+library_name: transformers
 pipeline_tag: text-generation
 tags:
-  - lora
+  - sft
   - math-reasoning
   - llama-3.2
   - small-language-models
@@ -11,24 +11,32 @@ tags:
 license: other
 ---
 
-# Llama 3.2 1B Math Reasoning LoRA
+# Llama 3.2 1B Math-SFT Base
 
-This is a draft model card for the selected champion adapter from the
+This is a draft model card for a proposed merged Hugging Face release from the
 `math_professor_sft` project.
 
-The adapter was selected from a series of small-model math SFT experiments on
-Llama 3.2 1B. The goal was not to create a "math professor" persona, but to
-teach a compact model better habits:
+The intended release is a merged math-SFT checkpoint built from a small
+Llama 3.2 1B base and the selected champion SFT adapter. The goal is not to
+claim that a 1B model "solves math." The goal is to provide a better starting
+base for math-oriented work than the raw model.
+
+Compared with the raw base, this checkpoint has already been pushed toward
+basic mathematical habits:
 
 - use relevant numbers;
 - keep reasoning short and checkable;
 - stop after the final answer;
+- use boxed final answers when appropriate;
 - improve arithmetic and word-problem behavior;
 - avoid excessive general-capability regression.
 
-## Selected Adapter
+It can be used as a math-SFT base for further work: more targeted LoRA training,
+DPO/preference optimization, tone/style adapters, or domain-specific math data.
 
-Recommended upload:
+## Selected Source Checkpoint
+
+Recommended source checkpoint:
 
 ```text
 v1 checkpoint-3937
@@ -40,14 +48,17 @@ Local source path:
 C:\lora_training\math_professor_sft\runs\llama32_1b_math_sft_20260521_103239\checkpoint-3937
 ```
 
-This checkpoint was selected because it gave the best overall math/holdout
-balance among the full-evaluated `short_math_v1` checkpoints.
+This checkpoint should be merged into the base model before upload if the release
+is intended to be easy for Hugging Face users to load as a standalone model.
+
+It was selected because it gave the best overall math/holdout balance among the
+full-evaluated `short_math_v1` checkpoints.
 
 ## Main Result
 
 The main research result is not that the adapter "solves math." It does not.
 
-The result is that, under ordinary LoRA/SFT training settings, dataset
+The result is that, under ordinary SFT training settings, dataset
 composition dominated the outcome. A curated mid-size dataset produced the best
 overall balance, while a larger math-heavy dataset shifted the model toward
 hard/boxed math benchmarks and increased forgetting pressure.
@@ -90,9 +101,17 @@ examples through generation and verification passes.
 The current GitHub project documents a 21,361-example recommended training mix,
 but the selected champion comes from the `short_math_v1` checkpoint family.
 
+## Intended Positioning
+
+This is best described as a **math-SFT base checkpoint**:
+
+- stronger than the raw small Llama base on the tested math settings;
+- already adapted to concise reasoning and boxed-answer conventions;
+- still small, limited, and not competitive with large reasoning models;
+- suitable as a starting point for further math LoRA, DPO, or tone/style tuning.
+
 ## Limitations
 
-- This is a LoRA adapter, not a standalone model.
 - It is still a 1B-scale model and remains weak on hard math.
 - It can regress on general benchmarks, especially ARC-style choices.
 - It is sensitive to prompt format and answer extraction.
@@ -102,8 +121,9 @@ but the selected champion comes from the `short_math_v1` checkpoint family.
 
 ## Recommended Use
 
-Use this adapter for research and demonstration of small-model math SFT trade-offs.
-It is most useful as an auditable example of dataset-driven behavior change.
+Use this model as a compact math-SFT starting point. It is most useful for
+research, demonstrations, and further post-training experiments where the user
+wants a small base that already has some mathematical answer discipline.
 
 ## Not Included
 

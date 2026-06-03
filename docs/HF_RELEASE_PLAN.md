@@ -5,7 +5,7 @@ auditable, and honest about what was selected and why.
 
 ## Recommended HF Model Repo
 
-Publish one primary adapter:
+Publish one primary SFT-trained model artifact:
 
 ```text
 v1 checkpoint-3937
@@ -23,6 +23,26 @@ Reason:
 - strong SVAMP old result;
 - tolerable general-regression profile;
 - selected from paired base-vs-adapter evals with raw outputs preserved.
+
+## Adapter vs Merged Release
+
+The local checkpoint is a PEFT/LoRA adapter trained with an SFT objective. That
+means there are two reasonable HF release shapes:
+
+| Release shape | Pros | Cons |
+|---|---|---|
+| PEFT adapter | Small upload, easy to audit, preserves exact training artifact | Users must load the base model and adapter together |
+| Merged model | Easier for users, behaves like a standalone model | Larger upload, stronger license/storage implications, must verify merge output |
+
+Recommended sequence:
+
+1. Run qualitative smoke eval on `checkpoint-3937`.
+2. If outputs are clean, export a merged copy locally.
+3. Smoke-test the merged copy against the same prompts.
+4. Upload either the adapter-only artifact or the merged artifact, depending on
+   licensing and practical storage constraints.
+
+Do not upload both until the first release is stable and documented.
 
 ## Optional Secondary Upload
 
@@ -57,8 +77,8 @@ pressure.
 The model should not be marketed as SOTA or as "solving math." The honest story
 is:
 
-> This adapter is a compact math-reasoning LoRA selected under strict local
-> evaluation. The experiment shows that, for a 1B model under ordinary SFT/LoRA
+> This is a compact math-reasoning SFT adapter selected under strict local
+> evaluation. The experiment shows that, for a 1B model under ordinary SFT
 > settings, dataset composition dominated the outcome. A curated mid-size
 > dataset produced the best overall balance, while larger math-heavy mixtures
 > shifted the model toward hard/boxed benchmarks and increased forgetting
@@ -80,9 +100,10 @@ leaderboard claims.
 
 ```text
 README.md                  # model card
-adapter_config.json
-adapter_model.safetensors
-tokenizer note if needed
+adapter_config.json        # adapter-only release
+adapter_model.safetensors  # adapter-only release
+model.safetensors shards   # merged release, if chosen
+tokenizer files if needed
 LICENSE / license note if allowed
 ```
 
@@ -93,6 +114,27 @@ fully reviewed.
 
 1. Confirm the base model license and adapter redistribution terms.
 2. Confirm the exact adapter path is `checkpoint-3937`.
-3. Run a secret scan in the staging folder.
-4. Verify the adapter loads locally with the documented base model.
-5. Upload only the selected adapter files, not the entire training run.
+3. Run qualitative smoke eval on the adapter.
+4. If releasing merged weights, merge and smoke-test the merged export.
+5. Run a secret scan in the staging folder.
+6. Upload only the selected artifact, not the entire training run.
+
+## Local Commands
+
+Smoke-test the selected adapter:
+
+```powershell
+python pipeline\qualitative_smoke_eval.py
+```
+
+Export a merged model for HF staging:
+
+```powershell
+python pipeline\merge_champion_adapter.py
+```
+
+Smoke-test the merged model:
+
+```powershell
+python pipeline\qualitative_smoke_eval.py --merged --base-model C:\lora_training\math_professor_sft\hf\merged-champion
+```

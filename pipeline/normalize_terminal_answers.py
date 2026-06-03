@@ -74,7 +74,10 @@ def normalize_short_answer(text: str) -> tuple[str | None, str]:
     if "\n" in clean:
         return None, "not_single_line"
     if BOXED_RE.search(clean):
-        return f"Answer: {list(BOXED_RE.finditer(clean))[-1].group(0)}", "short_boxed"
+        final_box = list(BOXED_RE.finditer(clean))[-1].group(0)
+        if len(clean) <= 240:
+            return f"Answer: {final_box}", "short_boxed"
+        return clean.rstrip() + "\n\n" + f"Answer: {final_box}", "long_single_line_boxed_terminal_added"
     if len(clean) > 240:
         return None, "single_line_too_long"
     if SHORT_LATEX_RE.match(clean) or TEXTUAL_TOKEN_RE.match(clean):

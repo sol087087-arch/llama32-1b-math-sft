@@ -86,6 +86,10 @@ Current recommended training mix:
 
 See [DATASET_LINEAGE.md](docs/DATASET_LINEAGE.md) for the current manifest.
 
+A private Hugging Face reproducibility archive was also prepared for the large
+JSONL files that should not live in GitHub. See
+[HF_DATASET_RELEASE.md](docs/HF_DATASET_RELEASE.md).
+
 ## Research Ideas Reflected Here
 
 The pipeline was shaped by a practical reading of:

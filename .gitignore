@@ -21,6 +21,7 @@ eval_results.7z
 eval_results/*.json
 eval_results/*.jsonl
 eval_results/raw64/
+eval_results/base_cache/
 eval_results/**/*.7z
 !eval_results/*.md
 eval_results/QUALITATIVE_SMOKE_*.md
